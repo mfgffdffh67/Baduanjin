@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل تدريب Baduanjin التفاعلي للمبتدئين</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+            padding-top: 80px; 
+            background-color: #f5f7f8;
+            color: #333;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* شريط التتبع والتقدم التفاعلي العلوي */
+        .nav-tracker {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link {
+            font-size: 12px;
+            color: #666;
+            text-decoration: none;
+            padding: 4px 8px;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .nav-link.active {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        header, main, footer {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-radius: 12px;
+            margin-bottom: 25px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px solid #2e7d32;
+        }
+
+        h1 {
+            color: #1b5e20;
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-top: 5px;
+            font-size: 15px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        #toggleMusic {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #2e7d32;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        #toggleMusic:hover {
+            background-color: #2e7d32;
+            color: white;
+        }
+
+        .step-section {
+            margin-bottom: 45px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #e0e0e0;
+            scroll-margin-top: 130px; 
+        }
+
+        .step-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        h2 {
+            color: #2e7d32;
+            font-size: 21px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .step-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        @media (min-width: 650px) {
+            .step-container {
+                flex-direction: row;
+                align-items: flex-start;
+            }
+        }
+
+        .step-media {
+            flex: 1;
+            max-width: 100%;
+        }
+
+        /* تأثير تكبير الصور التفاعلي عند تمرير الفأرة وإشارة اليد */
+        .step-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            display: block;
+            margin-bottom: 15px;
+            cursor: zoom-in;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .step-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .step-details {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .audio-text-box {
+            background-color: #fafafa;
+            border-right: 4px solid #81c784;
+            padding: 15px 20px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            color: #2c3e50;
+            white-space: pre-line;
+            transition: font-size 0.2s, background-color 0.3s;
+        }
+
+        .detail-subheading {
+            font-weight: bold;
+            color: #1b5e20;
+            margin-top: 12px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .play-btn {
+            align-self: flex-start;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s ease;
+        }
+
+        .play-btn:hover {
+            background-color: #388e3c;
+        }
+
+        .breathing-guide-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+            background: #edf7ed;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .breathing-circle {
+            width: 40px;
+            height: 40px;
+            background-color: #4caf50;
+            border-radius: 50%;
+            animation: breathe 10s infinite ease-in-out;
+        }
+
+        .breathing-text {
+            font-size: 14px;
+            color: #1e4620;
+            font-weight: bold;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); background-color: #4caf50; }
+            40% { transform: scale(1.5); background-color: #81c784; } 
+        }
+
+        .scale-btn {
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        /* تصميم قسم الخلفية المظلمة للصورة المكبرة (Lightbox) */
+        .image-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            cursor: zoom-out;
+        }
+
+        .image-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .image-overlay img {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: 6px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .image-overlay.active img {
+            transform: scale(1);
+        }
+
+        .close-overlay-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* تنسيق قسم التوقيع والمطور في الأسفل */
+        .developer-info {
+            border-top: 1px solid #e0e0e0;
+            margin-top: 25px;
+            padding-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .developer-info a {
+            color: #0288d1;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .developer-info a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="nav-tracker">
+    <a href="#intro" class="nav-link active">المقدمة</a>
+    <a href="#step1" class="nav-link">الخطوة 1</a>
+    <a href="#step2" class="nav-link">الخطوة 2</a>
+    <a href="#step3" class="nav-link">الخطوة 3</a>
+    <a href="#step4" class="nav-link">الخطوة 4</a>
+    <a href="#step5" class="nav-link">الخطوة 5</a>
+    <a href="#step6" class="nav-link">الخطوة 6</a>
+    <a href="#step7" class="nav-link">الخطوة 7</a>
+    <a href="#step8" class="nav-link">الخطوة 8</a>
+    <a href="#patient-dashboard" class="nav-link" style="color: #0288d1; font-weight: bold;">📊 المتابعة</a>
+    <a href="#ai-coach" class="nav-link" style="color: #2e7d32; font-weight: bold;">🤖 المدرب</a>
+</nav>
+
+<div class="image-overlay" id="imageOverlay">
+    <span class="close-overlay-btn">&times;</span>
+    <img src="" id="overlayImg" alt="صورة مكبرة تفاعلية">
+</div>
+
+<header>
+    <h1>☯️ دليل تدريب Baduanjin التفاعلي</h1>
+    <p class="subtitle">نظام ذكي لإعادة التأهيل والتعليم التمريضي الذاتي للمرضى</p>
+</header>
+
+<main id="mainContent">
+    <div class="controls">
+        <button id="toggleMusic">🎵 تشغيل موسيقى الخلفية الهادئة</button>
+    </div>
+    <audio id="bgMusic" src="bg-music.mp3" loop></audio>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; background: #eeeeee; padding: 10px 15px; border-radius: 8px; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;" id="accessibilityBox">
+        <div style="font-size: 14px; font-weight: bold; color: #444;" id="accessibilityTitle">🛠️ أدوات المريض والتسهيلات:</div>
+        <div style="display: flex; gap: 10px;">
+            <button id="btnTextSize" style="padding: 5px 12px; border-radius: 4px; border: 1px solid #777; cursor: pointer; background: white; font-family: inherit; font-weight: bold;">🔍 تكبير الخط</button>
+            <button id="btnDarkMode" style="padding: 5px 12px; border-radius: 4px; border: 1px solid #777; cursor: pointer; background: #333; color: white; font-family: inherit; font-weight: bold;">🌙 الوضع الداكن</button>
+        </div>
+    </div>
+
+    <section class="step-section" id="patient-dashboard" style="background-color: #e1f5fe; border: 1px solid #0288d1; padding: 25px; border-radius: 12px; margin-bottom: 30px;">
+        <h3 style="color: #01579b; margin-top: 0; display: flex; align-items: center; gap: 8px;">📊 لوحة الصحة والمتابعة التمريضية للمريض</h3>
+        <div style="display: flex; gap: 20px; justify-content: space-around; margin-bottom: 20px; flex-wrap: wrap;">
+            <div style="background: white; padding: 15px; border-radius: 8px; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.05); flex: 1; min-width: 150px;">
+                <span style="font-size: 14px; color: #555; display: block;">إجمالي الجلسات المكتملة</span>
+                <span id="sessionCounter" style="font-size: 32px; font-weight: bold; color: #0288d1;">0</span>
+                <button id="btnLogSession" style="margin-top: 10px; width: 100%; background: #0288d1; color: white; border: none; padding: 8px; border-radius: 4px; cursor: pointer; font-weight: bold; font-family: inherit;">✅ تسجيل إتمام التدريب الآن</button>
+            </div>
+
+            <div style="background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); flex: 1.5; min-width: 250px;">
+                <span style="font-size: 14px; color: #555; font-weight: bold; display: block; margin-bottom: 8px;">⏰ ضبط منبه التذكير اليومي بالتمرين:</span>
+                <div style="display: flex; gap: 8px;">
+                    <input type="time" id="reminderTime" style="padding: 8px; border-radius: 4px; border: 1px solid #ccc; flex: 1; font-family: inherit;">
+                    <button id="btnSetReminder" style="background: #0288d1; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; font-family: inherit;">تفعيل</button>
+                </div>
+                <p id="reminderStatus" style="font-size: 13px; margin: 8px 0 0 0; color: #2e7d32; font-weight: bold; display: none;"></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="step-section" style="background-color: #e3f2fd; border: 1px solid #2196f3; padding: 20px; border-radius: 12px; margin-bottom: 30px;" id="likertSection">
+        <h3 style="color: #0d47a1; margin-top: 0; display: flex; align-items: center; gap: 8px;">📊 مقياس التقييم الذاتي الفوري (قبل التدريب)</h3>
+        <p style="font-size: 15px; color: #1565c0; margin-bottom: 12px;">يرجى تقييم مستوى التوتر أو الإجهاد الذي تشعر به الآن في جسمك (من 1 إلى 10):</p>
+        <div style="display: flex; justify-content: space-between; gap: 5px; flex-wrap: wrap;">
+            <button class="scale-btn" onclick="rateStress(1)" style="flex: 1; padding: 10px; border: 1px solid #2196f3; background: white; color: #2196f3; cursor: pointer; border-radius: 4px; font-weight: bold; font-family: inherit;">1</button>
+            <button class="scale-btn" onclick="rateStress(2)" style="flex: 1; padding: 10px; border: 1px solid #2196f3; background: white; color: #2196f3; cursor: pointer; border-radius: 4px; font-weight: bold; font-family: inherit;">2</button>
+            <button class="scale-btn" onclick="rateStress(3)" style="flex: 1; padding: 10px; border: 1px solid #2196f3; background: white; color: #2196f3; cursor: pointer; border-radius: 4px; font-weight: bold; font-family: inherit;">3</button>
+            <button class="scale-btn" onclick="rateStress(4)" style="flex: 1; padding: 10px; border: 1px solid #2196f3; background: white; color: #2196f3; cursor: pointer; border-radius: 4px; font-weight: bold; font-family: inherit;">4</button>
+            <button class="scale-btn" onclick="rateStress(5)" style="flex: 1; padding: 10px; border: 1px solid #2196f3; background: white; color: #2196f3; cursor: pointer; border-radius: 4px; font-weight: bold; font-family: inherit;">5</button>
+            <button class="scale-btn" onclick="rateStress(6)" style="flex: 1; padding: 10px; border: 1px solid #2196f3; background: white; color: #2196f3; cursor: pointer; border-radius: 4px; font-weight: bold; font-family: inherit;">6</button>
+            <button class="scale-btn" onclick="rateStress(7)" style="flex: 1; padding: 10px; border: 1px solid #2196f3; background: white; color: #2196f3; cursor: pointer; border-radius: 4px; font-weight: bold; font-family: inherit;">7</button>
+            <button class="scale-btn" onclick="rateStress(8)" style="flex: 1; padding: 10px; border: 1px solid #2196f3; background: white; color: #2196f3; cursor: pointer; border-radius: 4px; font-weight: bold; font-family: inherit;">8</button>
+            <button class="scale-btn" onclick="rateStress(9)" style="flex: 1; padding: 10px; border: 1px solid #2196f3; background: white; color: #2196f3; cursor: pointer; border-radius: 4px; font-weight: bold; font-family: inherit;">9</button>
+            <button class="scale-btn" onclick="rateStress(10)" style="flex: 1; padding: 10px; border: 1px solid #2196f3; background: white; color: #2196f3; cursor: pointer; border-radius: 4px; font-weight: bold; font-family: inherit;">10</button>
+        </div>
+        <p id="scaleMessage" style="margin-top: 10px; font-weight: bold; display: none;"></p>
+    </section>
+
+    <section class="step-section" id="intro">
+        <h2>📌 المقدمة العرضية للمشروع <span style="font-size:12px; color:#888;">(اضغط على الصورة لتكبيرها)</span></h2>
+        <div class="step-container">
+            <div class="step-media">
+                <img src="Colection.jpg" alt="مجموعة صور تجميعية" class="step-image">
+            </div>
+            <div class="step-details">
+                <div class="audio-text-box">“مقدمة التمرين — التحضير والهدوء
+
+قف الآن في مكان هادئ ومريح.
+اجعل قدميك متباعدتين بمسافة مساوية تقريبًا لعرض الكتفين.
+دع الركبتين في وضع مريح بدون شد أو تصلب.
+أرخِ الكتفين بالكامل، واترك الذراعين يستقران بجانب الجسم بشكل طبيعي.
+
+ارفع الرأس بلطف وكأن خيطًا خفيفًا يسحبك للأعلى، مع إبقاء الذقن منخفضة قليلًا للحفاظ على استقامة الرقبة.
+
+خذ شهيقًا عميقًا وبطيئًا من الأنف…
+واشعر بدخول الهواء بهدوء إلى الصدر والبطن.
+
+ثم أخرج الزفير ببطء شديد…
+ودع أي توتر يغادر الجسم مع كل نفس.
+
+كرر هذا التنفس الهادئ عدة مرات.
+اسمح للعقل أن يهدأ تدريجيًا، وركز فقط على اللحظة الحالية وحركة جسمك الطبيعية.”
+
+<span class="detail-subheading">🧘 تعريف تمرين Baduanjin:</span>هو تمرين صيني تقليدي من تمارين Qigong يعتمد على حركات بطيئة ومنسابة، تنفس عميق، واسترخاء وتركيز ذهني. يُستخدم إكلينيكياً لتحسين التوازن، المرونة، التنفس، تقليل التوتر، وتحسين الدورة الدموية.
+
+<span class="detail-subheading">🌬️ الإرشادات التنفسية:</span>شهيق من الأنف 4 ثوانٍ ثم زفير ببطء من الفم 6-8 ثوانٍ بهدف تهدئة الجهاز العصبي بالكامل.
+
+<strong>💡 الهدف هنا ليس الحركة، بل “إعادة ضبط الجسم والعقل”.</strong></div>
+                
+                <button class="play-btn" data-audio="audio1">🔊 تشغيل الشرح الصوتي</button>
+                <audio id="audio1" src="audio1.mp3"></audio>
+
+                <div class="breathing-guide-container">
+                    <div class="breathing-circle"></div>
+                    <div class="breathing-text" id="breatheText">تابع الدائرة: شهيق (اتساع) .. زفير (انكماش)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="step-section" id="step1">
+        <h2>🌱 الخطوة الأولى — رفع اليدين لدعم السماء</h2>
+        <div class="step-container">
+            <div class="step-media">
+                <img src="image1.jpg" alt="شخص يمارس تمرين التاي تشي" class="step-image">
+            </div>
+            <div class="step-details">
+                <div class="audio-text-box">“ابدأ الآن بتحريك اليدين ببطء من أمام أسفل البطن.
+دع الحركة تكون ناعمة جدًا وكأنك ترفع شيئًا خفيفًا في الهواء.
+استمر في رفع اليدين تدريجيًا أمام الجسم حتى يصلان إلى مستوى الصدر، ثم فوق الرأس.
+
+عندما تصل اليدان إلى الأعلى، اجعل راحتي اليدين متجهتين نحو السماء.
+مد الذراعين بلطف إلى الأعلى بدون شد أو توتر in الكتفين.
+اشعر وكأن العمود الفقري يتمدد برفق، وكأن الجسم كله يصبح أطول وأكثر انفتاحًا.
+
+خذ شهيقًا بطيئًا أثناء رفع اليدين.
+ثم أخرج الزفير بهدوء أثناء إنزال الذراعين مرة أخرى إلى الأسفل بنفس البطء.
+حافظ على استرخاء الوجه والتنفس الهادئ طوال الحركة.”</div>
+                <button class="play-btn" data-audio="audio2">🔊 تشغيل الشرح الصوتي</button>
+                <audio id="audio2" src="audio2.mp3"></audio>
+            </div>
+        </div>
+    </section>
+
+    <section class="step-section" id="step2">
+        <h2>🌿 الخطوة الثانية — سحب القوس وإطلاق السهم</h2>
+        <div class="step-container">
+            <div class="step-media">
+                <img src="image2.jpg" alt="وضعية رفع اليدين لدعم السماء" class="step-image">
+            </div>
+            <div class="step-details">
+                <div class="audio-text-box">“افتح القدمين قليلًا مع الحفاظ على الثبات والتوازن.
+ابدأ بتحريك الذراعين أمام الصدر.
+مد إحدى اليدين إلى الجانب وكأنك تمسك قوسًا كبيرًا.
+اسحب اليد الأخرى للخلف ببطء وكأنك تشد وتر القوس.
+
+حافظ على استقامة الظهر واسترخاء الكتفين أثناء الحركة.
+وجّه نظرك نحو اليد الممتدة للأمام، مع تركيز هادئ وثابت.
+اشعر بتمدد الصدر والذراعين بلطف، بدون أي قوة زائدة.
+
+خذ شهيقًا أثناء فتح الحركة وسحب القوس.
+ثم أخرج الزفير ببطء أثناء العودة إلى المنتصف.
+كرر الحركة على الجهة الأخرى بنفس الهدوء والانسيابية.”</div>
+                <button class="play-btn" data-audio="audio3">🔊 تشغيل الشرح الصوتي</button>
+                <audio id="audio3" src="audio3.mp3"></audio>
+            </div>
+        </div>
+    </section>
+
+    <section class="step-section" id="step3">
+        <h2>⚖️ الخطوة الثالثة — رفع يد وخفض الأخرى</h2>
+        <div class="step-container">
+            <div class="step-media">
+                <img src="image3.jpg" alt="شخص يرفع يديه ببطء أمام الجسم" class="step-image">
+            </div>
+            <div class="step-details">
+                <div class="audio-text-box">“ابدأ برفع اليد اليمنى ببطء فوق الرأس، مع توجيه راحة اليد نحو الأعلى.
+في نفس الوقت، دع اليد اليسرى تنخفض بلطف بجانب الجسم باتجاه الأرض.
+اشعر وكأن الجسم يتمدد بين الاتجاهين، الأعلى والأسفل، مع الحفاظ على استرخاء الكتفين وعدم شد الرقبة.
+
+تنفس ببطء وهدوء أثناء الحركة.
+خذ شهيقًا أثناء التمدد، وزفيرًا أثناء العودة إلى المنتصف.
+
+بعد ذلك، بدّل الاتجاه ببطء شديد.
+ارفع اليد الأخرى للأعلى، واترك اليد المقابلة تنخفض للأسفل.
+ركز على الإحساس بالتوازن والاسترخاء داخل الجسم.”</div>
+                <button class="play-btn" data-audio="audio4">🔊 تشغيل الشرح الصوتي</button>
+                <audio id="audio4" src="audio4.mp3"></audio>
+            </div>
+        </div>
+    </section>
+
+    <section class="step-section" id="step4">
+        <h2>🔄 الخطوة الرابعة — النظر للخلف</h2>
+        <div class="step-container">
+            <div class="step-media">
+                <img src="image4.jpg" alt="شخص ينقل وزنه ببطء" class="step-image">
+            </div>
+            <div class="step-details">
+                <div class="audio-text-box">“قف بثبات وهدوء.
+ابدأ الآن بلف الرأس ببطء نحو اليمين، ثم دع الجزء العلوي من الجسم يدور قليلًا مع الحركة.
+لا تستخدم أي قوة أو حركة مفاجئة.
+الحركة يجب أن تكون هادئة ومريحة للرقبة والظهر.
+
+اشعر بتمدد خفيف في الرقبة والكتفين أثناء الالتفاف.
+خذ شهيقًا هادئًا أثناء بداية الحركة…
+ثم أخرج الزفير ببطء أثناء العودة إلى المنتصف.
+كرر الحركة نحو الجهة الأخرى بنفس البطء والراحة.”</div>
+                <button class="play-btn" data-audio="audio5">🔊 تشغيل الشرح الصوتي</button>
+                <audio id="audio5" src="audio5.mp3"></audio>
+            </div>
+        </div>
+    </section>
+
+    <section class="step-section" id="step5">
+        <h2>🕺 الخطوة الخامسة — هز الرأس وتحريك الجسم</h2>
+        <div class="step-container">
+            <div class="step-media">
+                <img src="image5.jpg" alt="شخص يؤدي حركة اليدين الدائرية" class="step-image">
+            </div>
+            <div class="step-details">
+                <div class="audio-text-box">“اثنِ الركبتين قليلًا مع الحفاظ على استقامة الظهر.
+ابدأ بتحريك الجسم بلطف من جهة إلى أخرى.
+دع الحركة تكون ناعمة ومتواصلة بدون توقف مفاجئ.
+
+حرّك الرأس والرقبة باسترخاء كامل، وكأنك تترك التوتر يذوب تدريجيًا من الجسم.
+حافظ على التنفس الهادئ والعميق أثناء الحركة.
+اشعر بأن الجسم يصبح أخف وأكثر راحة مع كل انتقال من جانب إلى آخر.”</div>
+                <button class="play-btn" data-audio="audio6">🔊 تشغيل الشرح الصوتي</button>
+                <audio id="audio6" src="audio6.mp3"></audio>
+            </div>
+        </div>
+    </section>
+
+    <section class="step-section" id="step6">
+        <h2>📉 الخطوة السادسة — الانحناء ولمس القدمين</h2>
+        <div class="step-container">
+            <div class="step-media">
+                <img src="image6.jpg" alt="شخص ينهي تمرين التاي تشي" class="step-image">
+            </div>
+            <div class="step-details">
+                <div class="audio-text-box">“قف بهدوء وخذ نفسًا عميقًا.
+ابدأ الآن بالانحناء للأمام ببطء شديد من منطقة الحوض، مع إبقاء الظهر مريحًا وغير مشدود.
+دع اليدين تنزلان تدريجيًا نحو الساقين أو القدمين حسب مرونة جسمك.
+
+لا تجبر نفسك على الوصول للأسفل.
+المهم هو الحركة الهادئة والمريحة، وليس مدى الانحناء.
+اشعر بتمدد لطيف في أسفل الظهر وخلف الساقين.
+
+خذ زفيرًا هادئًا أثناء النزول للأسفل،
+ثم شهيقًا بطيئًا أثناء العودة التدريجية إلى وضع الوقوف.”</div>
+                <button class="play-btn" data-audio="audio7">🔊 تشغيل الشرح الصوتي</button>
+                <audio id="audio7" src="audio7.mp3"></audio>
+            </div>
+        </div>
+    </section>
+
+    <section class="step-section" id="step7">
+        <h2>✊ الخطوة السابعة — القبض وفتح اليدين</h2>
+        <div class="step-container">
+            <div class="step-media">
+                <img src="image7.jpg" alt="وضعية الانحناء ولمس القدمين" class="step-image">
+            </div>
+            <div class="step-details">
+                <div class="audio-text-box">“قف بثبات واسترخاء.
+ابدأ بقبض اليدين ببطء، واشعر بتنشيط خفيف في الذراعين والكتفين.
+لا تستخدم قوة كبيرة.
+الحركة يجب أن تبقى هادئة ومتحكم بها.
+
+بعد ذلك، افتح اليدين ببطء واسترخاء كامل، وكأن التوتر يغادر الجسم من خلال الأصابع.
+كرر الحركة مع تنفس هادئ ومنتظم.
+
+خذ شهيقًا أثناء القبض،
+وزفيرًا أثناء فتح اليدين والاسترخاء.”</div>
+                <button class="play-btn" data-audio="audio8">🔊 تشغيل الشرح الصوتي</button>
+                <audio id="audio8" src="audio8.mp3"></audio>
+            </div>
+        </div>
+    </section>
+
+    <section class="step-section" id="step8">
+        <h2>🏁 الخطوة الثامنة — رفع الكعبين وإنهاء التمرين</h2>
+        <div class="step-container">
+            <div class="step-media">
+                <img src="image8.jpg" alt="وضعية القبض وفتح اليدين" class="step-image">
+            </div>
+            <div class="step-details">
+                <div class="audio-text-box">“قف بشكل مستقيم وهادئ.
+ابدأ الآن برفع الكعبين ببطء شديد حتى تقف على أطراف الأصابع.
+حافظ على التوازن والتنفس الهادئ أثناء الارتفاع.
+
+ثم أنزل الكعبين ببطء ونعومة إلى الأرض بدون أي ارتطام أو حركة مفاجئة.
+كرر الحركة عدة مرات بإيقاع هادئ ومريح.
+
+بعد الانتهاء، دع الذراعين تستقران بجانب الجسم.
+خذ شهيقًا عميقًا… ثم أخرج الزفير ببطء شديد.
+اشعر بالهدوء والراحة داخل الجسم بالكامل.
+استمتع بالإحساس بالتوازن والاسترخاء الذي اكتسبته خلال التمرين.”</div>
+                <button class="play-btn" data-audio="audio9">🔊 تشغيل الشرح الصوتي</button>
+                <audio id="audio9" src="audio9.mp3"></audio>
+            </div>
+        </div>
+    </section>
+
+    <section class="step-section" id="ai-coach" style="background-color: #f1f8e9; border: 2px dashed #2e7d32; padding: 25px; border-radius: 12px; margin-top: 40px;">
+        <h3 style="color: #1b5e20; margin-top: 0; display: flex; align-items: center; gap: 8px;">🤖 مدربك التمريضي الذكي المطور (AI Health Coach v2)</h3>
+        <p style="font-size: 14px; color: #555; margin-bottom: 15px;">استشر المساعد الذكي تمريضيًا حول أي حالة صحية أو استفسار يخص سلامتك الفيزيائية أثناء ممارسة حركات الدليل:</p>
+        
+        <div style="display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap;">
+            <select id="aiQuery" style="flex: 1; min-width: 280px; padding: 12px; border-radius: 6px; border: 1px solid #ccc; font-family: inherit; font-size: 15px;">
+                <option value="default">-- اختر استشارتك للمدرب الذكي --</option>
+                <option value="knee">أشعر بألم خفيف في ركبتي أثناء حركة نقل الوزن أو ثني الركبتين، ماذا أفعل؟</option>
+                <option value="dizzy">شعرت بدوار خفيف أثناء تمرين التنفس العميق بالمقدمة، هل هذا طبيعي؟</option>
+                <option value="heart">أنا مريض بضغط الدم المرتفع/المزمن، هل ممارسة تمرين البدوانجين آمنة ومفيدة لحالتي؟</option>
+                <option value="surgery">لقد خضعت مؤخراً لجراحة كبرى في البطن، متى وكيف يمكنني ممارسة هذه الحركات بأمان؟</option>
+                <option value="fatigue">أعاني من تعب وإجهاد عام وسريع عند تمديد الذراعين أو سحب القوس، كيف أنظم جهدي؟</option>
+                <option value="balance">أواجه صعوبة في التوازن أثناء رفع الكعبين أو الانحناء، كيف أحمي نفسي من السقوط؟</option>
+            </select>
+            <button id="askAiBtn" style="background-color: #2e7d32; color: white; border: none; padding: 12px 24px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 15px; font-family: inherit; transition: background 0.2s;">استشارة الذكاء الاصطناعي</button>
+        </div>
+
+        <div id="aiResponseBox" style="display: none; background: white; border-right: 5px solid #4caf50; padding: 18px; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); font-size: 15px; color: #263238; line-height: 1.7;">
+            <strong style="color: #1b5e20; display: block; margin-bottom: 8px;">📋 التوجيه الصحي للمساعد الذكي الآلي:</strong>
+            <p id="aiResponseText" style="margin: 0; color: #37474f;"></p>
+        </div>
+    </section>
+
+    <div class="developer-info">
+        <p><strong>👨‍💻 مطور ومصمم النظام الذكي / System Developer & Principal Investigator:</strong></p>
+        <p style="font-size: 16px; font-weight: bold; color: #1b5e20; margin: 5px 0;">د. محمد فخري أحمد سالم / Dr. Mohamed Fakhry Ahmed Salem</p>
+        <p style="margin: 5px 0; color: #666; font-weight: 500;">عضو هيئة التدريس - مدرس التمريض الباطني والجراحي ومصمم البرمجيات الذكية للمحاكاة والتدريب الطبي - كلية التمريض، جامعة الإسكندرية</p>
+        <p style="margin: 5px 0; font-weight: bold; color: #333;">📞 رقم الهاتف / Phone: <a href="tel:+201286038014" style="color: #2e7d32; text-decoration: none;">01286038014 (20+)</a></p>
+        <p>📧 للتواصل البحثي والإكلينيكي: <a href="mailto:mohamed.fakhry@alexu.edu.eg">mohamed.fakhry@alexu.edu.eg</a></p>
+    </div>
+</main>
+
+<footer style="text-align: center; font-size: 13px; color: #666; padding: 20px; line-height: 1.6;">
+    <p style="margin: 5px 0; font-weight: bold; color: #1b5e20;">© 2026 جميع الحقوق محفوظة لـ د. محمد فخري أحمد سالم</p>
+    <p style="margin: 5px 0; font-style: italic; font-size: 12px; color: #777;">
+        حماية الملكية الفكرية: هذا النظام البرمجي التفاعلي التعليمي محمي بموجب قوانين حماية حق المؤلف وبراءات الاختراع البرمجية الوطنية والدولية. 
+        يُحظر تماماً إعادة النسخ، أو التعديل، أو الاقتباس، أو الاستخدام في أي أبحاث إكلينيكية أو منصات تعليمية دون إذن كتابي مسبق من المطور الرئيسي.
+    </p>
+</footer>
+
+<script>
+    // 1. نظام تشغيل الشرح الصوتي التفاعلي ومنع تداخل الأصوات
+    const playButtons = document.querySelectorAll('.play-btn');
+    playButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const audioId = button.getAttribute('data-audio');
+            const audioElement = document.getElementById(audioId);
+
+            document.querySelectorAll('main audio').forEach(audio => {
+                if (audio !== audioElement && audio.id !== 'bgMusic') {
+                    audio.pause();
+                    audio.currentTime = 0;
+                    const otherBtn = document.querySelector(`[data-audio="${audio.id}"]`);
+                    if(otherBtn) otherBtn.textContent = "🔊 تشغيل الشرح الصوتي";
+                }
+            });
+
+            if (audioElement.paused) {
+                audioElement.play();
+                button.textContent = "⏸️ إيقاف مؤقت";
+            } else {
+                audioElement.pause();
+                button.textContent = "🔊 تشغيل الشرح الصوتي";
+            }
+
+            audioElement.onended = () => {
+                button.textContent = "🔊 تشغيل الشرح الصوتي";
+            };
+        });
+    });
+
+    // 2. إدارة موسيقى الخلفية الهادئة
+    const bgMusic = document.getElementById('bgMusic');
+    const toggleMusicBtn = document.getElementById('toggleMusic');
+
+    toggleMusicBtn.addEventListener('click', () => {
+        if (bgMusic.paused) {
+            bgMusic.play();
+            bgMusic.volume = 0.25; 
+            toggleMusicBtn.textContent = "🎵 إيقاف موسيقى الخلفية";
+            toggleMusicBtn.style.backgroundColor = "#2e7d32";
+            toggleMusicBtn.style.color = "white";
+        } else {
+            bgMusic.pause();
+            toggleMusicBtn.textContent = "🎵 تشغيل موسيقى الخلفية الهادئة";
+            toggleMusicBtn.style.backgroundColor = "#e8f5e9";
+            toggleMusicBtn.style.color = "#2e7d32";
+        }
+    });
+
+    // 3. تحديث نص دليل التنفس المتناغم تلقائيًا
+    const breatheText = document.getElementById('breatheText');
+    setInterval(() => {
+        breatheText.textContent = "🌬️ شهيق عميق مريح من الأنف (4 ثوانٍ)...";
+        setTimeout(() => {
+            breatheText.textContent = "🍃 زفير بطيء وممتد من الفم (6 ثوانٍ)...";
+        }, 4000);
+    }, 10000);
+
+    // 4. آلية الاستشارة الذكية التفاعلية
+    const askAiBtn = document.getElementById('askAiBtn');
+    const aiQuery = document.getElementById('aiQuery');
+    const aiResponseBox = document.getElementById('aiResponseBox');
+    const aiResponseText = document.getElementById('aiResponseText');
+
+    askAiBtn.addEventListener('click', () => {
+        const query = aiQuery.value;
+        aiResponseBox.style.display = "block";
+
+        if (query === 'knee') {
+            aiResponseText.innerHTML = "<strong>توجيه إكلينيكي حركي:</strong> ألم الركبة المفاجئ يشير غالباً إلى أنك قمت بثني الركبة بزاوية حادة ومتقدمة تجاوزت بها مشط القدم مما سبب ثقلاً زائداً على الأربطة. قّم بتقليص زاوية انحنائك فوراً في التكرار القادم واجعل الحركة خفيفة وسطحية؛ فالهدف في البدوانجين هو التدفق وليس إجهاد المفاصل.";
+        } else if (query === 'dizzy') {
+            aiResponseText.innerHTML = "<strong>توجيه إكلينيكي تنفسي:</strong> الدوار البسيط عند البدء في تنظيم الأنفاس يعتبر استجابة فيزيولوجية شائعة نتيجة لزيادة تدفق الأكسجين الفجائي (Hyperoxygenation) وتوسع الأوعية الدموية الذي يعقبه تحفيز الجهاز العصبي الباراسمبثاوي. يُنصح بالتوقف عن الحركة الفورية، والجلوس باسترخاء، مع العودة لوتيرة تنفسك الطبيعية المعتادة دون إجبار.";
+        } else if (query === 'heart') {
+            aiResponseText.innerHTML = "<strong>توجيه تمريضي مبني على الأدلة (Evidence-Based):</strong> نعم، ممارسة تمرين البدوانجين آمنة ويوصى بها بشدة لمرضى القلب والضغط؛ حيث تثبت الأبحاث الطبية دورها الفعّال في خفض مستويات ضغط الدم الشرياني ومقاومة الأوعية الطرفية من خلال تقليل هرمونات التوتر (السترس). القاعدة الأساسية لحمايتك هي المحافظة على الاسترخاء والامتناع التام عن حبس الأنفاس (Valsalva Maneuver) أثناء السلسلة الحركية.";
+        } else if (query === 'surgery') {
+            aiResponseText.innerHTML = "<strong>بروتوكول الرعاية بعد الجراحات الكبرى:</strong> الحماية الأساسية لجدار الصدر والبطن (Incision Safety) تمنع ممارسة أي انحناءات مفاجئة (كالخطوة 6). إذا كنت في الأسابيع الأولى بعد الجراحة، يُسمح لك بأداء التمرين <strong>أثناء الجلوس على كرسي مستقر</strong> مع التركيز فقط على حركات اليدين العلوية والتنفس العميق لتعزيز جودة التعافي ومنع المضاعفات الرئوية وتخفيف التوتر الدوائي؛ وتجنب تماماً انحناء الجذع للأسفل.";
+        } else if (query === 'fatigue') {
+            aiResponseText.innerHTML = "<strong>توجيه تنظيم الطاقة والمجهود (Pacing Strategy):</strong> الشعور السريع بالإعياء عند تمديد الذراعين أو سحب القوس يرجع لزيادة العبء الديناميكي على العضلات. ينصح تمريضياً بعدم المبالغة في قوة السحب أو المد العضلي؛ اجعل الحركات سطحية وخفيفة للغاية، وقلل مدة الجلسة إلى 3-5 دقائق، ثم زدها تدريجياً لضمان زيادة التكيف التدريجي لعضلاتك وجهازك الدوري دون إرهاق.";
+        } else if (query === 'balance') {
+            aiResponseText.innerHTML = "<strong>إستراتيجية منع السقوط والسلامة (Fall Prevention):</strong> لحمايتك من فقدان التوازن أثناء رفع الكعبين (الخطوة 8) أو الانحناء، ضع كرسيًا متينًا بجانبك لتستند عليه بيد واحدة عند الحاجة، أو مارس التمرين بالقرب من حائط مستقر. تأكد من أن كامل باطن القدم يلامس الأرض تماماً عند النزول، ولا ترفع كعبيك إلا لمسافة قصيرة جداً عن الأرض لتضمن مساحتك الآمنة.";
+        } else {
+            aiResponseText.innerHTML = "<span style='color: #d32f2f;'>تنبيه:</span> يرجى اختيار استشارة طبية محددة من القائمة المنسدلة ليتمكن نظام التوجيه الذكي من عرض البروتوكول التمريضي التوعوي الملائم لحالتك.";
+        }
+    });
+
+    // 5. نظام تتبع المريض التلقائي أثناء التمرير
+    const sections = document.querySelectorAll('.step-section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (window.pageYOffset >= (sectionTop - 140)) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href').includes(current)) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // 6. نظام التحكم بحجم الخط
+    const btnTextSize = document.getElementById('btnTextSize');
+    let isFontLarge = false;
+    btnTextSize.addEventListener('click', () => {
+        const textBoxes = document.querySelectorAll('.audio-text-box');
+        if (!isFontLarge) {
+            textBoxes.forEach(box => box.style.fontSize = '20px');
+            btnTextSize.textContent = "🔍 تصغير الخط";
+            isFontLarge = true;
+        } else {
+            textBoxes.forEach(box => box.style.fontSize = '16px');
+            btnTextSize.textContent = "🔍 تكبير الخط";
+            isFontLarge = false;
+        }
+    });
+
+    // 7. نظام الوضع الداكن (Dark Mode)
+    const btnDarkMode = document.getElementById('btnDarkMode');
+    let isDarkMode = false;
+    btnDarkMode.addEventListener('click', () => {
+        if (!isDarkMode) {
+            document.body.style.backgroundColor = "#121212";
+            document.body.style.color = "#ffffff";
+            document.querySelectorAll('header, main, footer, .nav-tracker').forEach(el => {
+                el.style.backgroundColor = "#1e1e1e";
+                el.style.color = "#ffffff";
+            });
+            document.querySelectorAll('.audio-text-box').forEach(el => {
+                el.style.backgroundColor = "#2d2d2d";
+                el.style.color = "#e0e0e0";
+            });
+            document.getElementById('accessibilityBox').style.backgroundColor = "#2d2d2d";
+            document.getElementById('accessibilityTitle').style.color = "#ffffff";
+            btnDarkMode.textContent = "☀️ الوضع الفاتح";
+            btnDarkMode.style.backgroundColor = "white";
+            btnDarkMode.style.color = "#333";
+            isDarkMode = true;
+        } else {
+            document.body.style.backgroundColor = "#f5f7f8";
+            document.body.style.color = "#333";
+            document.querySelectorAll('header, main, footer, .nav-tracker').forEach(el => {
+                el.style.backgroundColor = "#ffffff";
+                el.style.color = "#333";
+            });
+            document.querySelectorAll('.audio-text-box').forEach(el => {
+                el.style.backgroundColor = "#fafafa";
+                el.style.color = "#2c3e50";
+            });
+            document.getElementById('accessibilityBox').style.backgroundColor = "#eeeeee";
+            document.getElementById('accessibilityTitle').style.color = "#444";
+            btnDarkMode.textContent = "🌙 الوضع الداكن";
+            btnDarkMode.style.backgroundColor = "#333";
+            btnDarkMode.style.color = "white";
+            isDarkMode = false;
+        }
+    });
+
+    // 8. دالة تسجيل تقييم المريض الفوري
+    function rateStress(score) {
+        document.querySelectorAll('.scale-btn').forEach(btn => {
+            btn.style.backgroundColor = "white";
+            btn.style.color = "#2196f3";
+        });
+        
+        event.target.style.backgroundColor = "#2196f3";
+        event.target.style.color = "white";
+
+        const msg = document.getElementById('scaleMessage');
+        msg.style.display = "block";
+        
+        if (score > 6) {
+            msg.innerHTML = `📝 تم تسجيل تقييمك الحركي الحالي (${score}/10). هذا يعني أنك تعاني من إجهاد مرتفع؛ ممتاز جداً، حركات البدوانجين القادمة مصممة خصيصاً لخفض هذا المؤشر تنفسياً وعضلياً ببطء.`;
+            msg.style.color = "#b71c1c";
+        } else {
+            msg.innerHTML = `📝 تم تسجيل تقييمك الحركي الحالي (${score}/10). جسمك في حالة مستقرة نسبياً، ممارسة الدليل الآن ستعزز من مرونة مفاصلك وتوازنك الإدراكي الحسي.`;
+            msg.style.color = "#1b5e20";
+        }
+    }
+
+    // 9. نظام إدارة عدّاد الجلسات الرقمي وحفظه في المتصفح محلياً
+    const sessionCounter = document.getElementById('sessionCounter');
+    const btnLogSession = document.getElementById('btnLogSession');
+    
+    let completedSessions = parseInt(localStorage.getItem('taiChiSessions')) || 0;
+    sessionCounter.textContent = completedSessions;
+
+    btnLogSession.addEventListener('click', () => {
+        completedSessions++;
+        localStorage.setItem('taiChiSessions', completedSessions);
+        sessionCounter.textContent = completedSessions;
+        alert("✨ أحسنت عملاً! تم تسجيل وإضافة الجلسة الحالية لبيانات متابعتك الصحية بنجاح.");
+    });
+
+    // 10. نظام تذكير المريض الذكي بالمواعيد
+    const btnSetReminder = document.getElementById('btnSetReminder');
+    const reminderTimeInput = document.getElementById('reminderTime');
+    const reminderStatus = document.getElementById('reminderStatus');
+
+    let savedTime = localStorage.getItem('taiChiReminderTime');
+    if(savedTime) {
+        reminderTimeInput.value = savedTime;
+        reminderStatus.textContent = `🔔 تم تفعيل التذكير اليومي التلقائي الساعة: ${savedTime}`;
+        reminderStatus.style.display = "block";
+    }
+
+    btnSetReminder.addEventListener('click', () => {
+        const timeVal = reminderTimeInput.value;
+        if(!timeVal) {
+            alert("من فضلك اختر وقتاً صحيحاً أولاً.");
+            return;
+        }
+        localStorage.setItem('taiChiReminderTime', timeVal);
+        reminderStatus.textContent = `🔔 تم تفعيل التذكير اليومي التلقائي الساعة: ${timeVal}`;
+        reminderStatus.style.display = "block";
+        alert(`⏰ تم حفظ وتفعيل موعد التذكير الجديد عند الساعة ${timeVal} بنجاح.`);
+    });
+
+    setInterval(() => {
+        const currentStoredTime = localStorage.getItem('taiChiReminderTime');
+        if (currentStoredTime) {
+            const now = new Date();
+            const currentHours = String(now.getHours()).padStart(2, '0');
+            const currentMinutes = String(now.getMinutes()).padStart(2, '0');
+            const currentTimeString = `${currentHours}:${currentMinutes}`;
+
+            if (currentTimeString === currentStoredTime) {
+                alert("🧘 حان الوقت اليومي المخصص لممارسة تمرين البدوانجين والمحافظة على سلامتك وراحتك الصحية! خذ نفساً عميقاً وابدأ الآن.");
+            }
+        }
+    }, 60000);
+
+    // 11. نظام تكبير الصور التفاعلي وإعادتها لمكانها (Lightbox Logic)
+    const imageOverlay = document.getElementById('imageOverlay');
+    const overlayImg = document.getElementById('overlayImg');
+    const allImages = document.querySelectorAll('.step-image');
+
+    allImages.forEach(img => {
+        img.addEventListener('click', () => {
+            overlayImg.src = img.src; 
+            imageOverlay.classList.add('active'); 
+        });
+    });
+
+    imageOverlay.addEventListener('click', () => {
+        imageOverlay.classList.remove('active');
+    });
+</script>
+
+<audio id="audio7" src="audio7.mp3"></audio>
+<audio id="audio8" src="audio8.mp3"></audio>
+<audio id="audio9" src="audio9.mp3"></audio>
+
+</body>
+</html>
